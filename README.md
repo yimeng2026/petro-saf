@@ -16,3 +16,8 @@
 
 ## 红线
 未执行不得标 executed+；建仓/合并/发布需逐字授权。
+
+
+## 可复算件
+- tools/saf_ghg.py(MC) + tools/repro_independent.py(Halton 独立复算)
+- evidence/PETRO-SAF-GHG-0001.evidence.json → numerically_reproduced

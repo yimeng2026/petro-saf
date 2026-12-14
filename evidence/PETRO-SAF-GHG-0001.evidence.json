@@ -1,0 +1,129 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-SAF-GHG-0001",
+  "title": "SAF 减排强度 可复算脚手架 + 独立复算",
+  "subject": "固定种子+文献参数下模型运行并经 Halton 独立复算是否容差内一致",
+  "level": "numerically_reproduced",
+  "levelClaim": {
+    "permits": [
+      "该脚手架真实运行且独立数值法在容差内复现 p50"
+    ],
+    "forbids": [
+      "数值为真实产业值",
+      "参数一手装置",
+      "可推广规模",
+      "外部方已验证"
+    ]
+  },
+  "synthetic": false,
+  "basis": "python 真实执行 tools/saf_ghg.py 与 tools/repro_independent.py;源码/输出哈希登记;参数取文献区间。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "模型运行并产出分布",
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Halton 独立复算与原 MC p50 一致",
+      "status": "supported",
+      "evidenceRefs": [
+        "RP-1"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "该值代表真实工业数值",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "SAF 减排强度",
+    "validWithin": "文献参数+固定种子;简化单段模型",
+    "excluded": [
+      "一手装置数据",
+      "工业规模",
+      "全流程",
+      "外部验证"
+    ]
+  },
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T19:02:37Z",
+    "note": "本地真实执行;同作者第二实现,非外部方"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/saf_ghg.py",
+    "workingDirectory": "petro-saf",
+    "sourceSha256": "0eb084d12a22c3ab92c4ec8c9b2a2c0edef0fc1ab34ac86f389c560dfa013c96",
+    "receiptSha256": "3519a0f9eedda8301c4f22b5de2a259a93e6c8798d3ed97e552b111f81b9afaa",
+    "receiptPayload": {
+      "exitCode": 0,
+      "result": {
+        "p10": 11.856,
+        "p50": 25.817,
+        "p90": 39.096,
+        "mean": 25.665,
+        "unit": "gCO2e/MJ",
+        "benchmark": "2025 全球 SAF 仅占航空燃料需求 0.6%(Nat.Rev.CleanTech 2026)"
+      }
+    },
+    "attested": false,
+    "axioms": [],
+    "dependencies": []
+  },
+  "reproduction": {
+    "id": "RP-1",
+    "inputSha256": "7bd0a8963d90432b3d04d6f6b7911470519e98b37bed0d1f6c8b3b7e04c2aaef",
+    "outputSha256": "82274b34c5356d043d4c101e5d2e9e2077dfedcc9ef97d62058015fd40c694ea",
+    "deterministic": true,
+    "environment": "python 3.14.5, stdlib only",
+    "command": "python tools/repro_independent.py",
+    "tolerance": "p50 相对偏差 ≤ 5%%",
+    "original_p50": 25.817,
+    "independent_p50": 25.502,
+    "rel_dev": 0.0122,
+    "method": "Halton 低差异 vs 伪随机蒙特卡洛"
+  },
+  "sources": [
+    {
+      "label": "SAF 综述",
+      "locator": "https://www.nature.com/articles/s44359-026-00190-1",
+      "tier": "peer_reviewed"
+    }
+  ],
+  "limitations": [
+    "简化单段模型,非全流程",
+    "参数为文献区间非一手装置",
+    "独立复算为同作者第二实现(Halton),非外部方",
+    "未迁移 BioSTEAM/PyPSA/Cantera(PyPI 不可达)"
+  ],
+  "counterexamples": [
+    "把 p50 当真实产业值即为越界(SID-F8)"
+  ],
+  "nextAction": "外部独立方(异作者/异环境)复现 → 升 externally_validated",
+  "history": [
+    {
+      "at": "2026-12-14T19:02:37Z",
+      "action": "create",
+      "detail": "模型+独立复算,level=numerically_reproduced"
+    }
+  ],
+  "links": {
+    "upstream": "https://github.com/yimeng2026/petro-registry"
+  },
+  "tags": [
+    "petro",
+    "numerically_reproduced",
+    "petro-saf"
+  ]
+}

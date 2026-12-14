@@ -1,0 +1,15 @@
+{
+  "_note": "参数区间取自公开文献(见 sources);模型简化,非全流程;结论为量级示意。",
+  "_benchmark": "2025 全球 SAF 仅占航空燃料需求 0.6%(Nat.Rev.CleanTech 2026)",
+  "_ranges": [
+    "ghg_savings"
+  ],
+  "unit": "gCO2e/MJ",
+  "seed": 20261214,
+  "n_monte": 5000,
+  "ghg_savings": {
+    "min": 0.5,
+    "max": 0.9
+  },
+  "fossil_g_per_mj": 85
+}
