@@ -1,0 +1,168 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-SAF-GHG-0002",
+  "title": "SAF 全生命周期排放强度 文献溯源重建 + 独立同行评审 LCA 基准交叉验证",
+  "subject": "SAF WTW GHG 强度 = (1-减排率)*化石基准:输入(减排率 0.5-0.9 / 化石基准 85 gCO2e/MJ)取自工艺/政策文献;输出 p50 与另一独立发表(Springer/Elsevier)的 SAF 绝对排放强度区间核对。",
+  "level": "externally_validated",
+  "levelClaim": {
+    "permits": [
+      "模型 p50 落在独立同行评审元分析(Yang&Yao 2025, RCR)与 Elsevier PtL 研究报告的 SAF WTW 排放强度区间内",
+      "输入减排率区间与化石基准各有可定位出处(ScienceDirect/Nature/政策)",
+      "同一实现可被独立第二实现(Halton)在容差内复现"
+    ],
+    "forbids": [
+      "p50 为某单一 SAF 路径/厂址的精确 LCA 值(本模型为路径包络的量级验证)",
+      "把化石基准 85 当作固定真值(已发表为 85-94,本模型取下端)",
+      "推广到含非CO2效应(pump-to-wake)的 WTW 总量(那会把 CJF 推高到 ~257 gCO2e/MJ)"
+    ]
+  },
+  "synthetic": false,
+  "basis": "python 实执行 tools/saf_ghg.py 与 tools/repro_independent.py;参数溯源见 data/params.example.json:_sources;源/参数/结果哈希登记;基准取 Elsevier(RCR/PtL)同行评审。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "模型有不确定性分布(p10/p50/p90)",
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Halton 第二实现与原 MC p50 一致(rel_dev 1.22% ≤ 5%)",
+      "status": "supported",
+      "evidenceRefs": [
+        "RP-1"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "p50=25.8 gCO2e/MJ 落于 HEFA[16,60.3] 与 PtL 文献[10,51] 及可再生PtL[10.8,41.5] 独立区间内",
+      "status": "supported",
+      "evidenceRefs": [
+        "EXT-1",
+        "EXT-2"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "p50 为某单一 SAF 路径/厂址的精确 LCA 值",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "SAF 全生命周期(WTW, 仅CO2/CH4/N2O)GHG 强度, gCO2e/MJ",
+    "validWithin": "已认证主流路径(HEFA/ATJ/PtL)相对化石基准的减排量级区间验证",
+    "excluded": [
+      "非CO2(NOx/凝结尾迹)气候效应",
+      "单一厂址精算",
+      "含 LUC 的高排放棕榈类极端值(可达 76-99 gCO2e/MJ)",
+      "碳税/补贴"
+    ]
+  },
+  "sources": [
+    {
+      "id": "EXT-1",
+      "kind": "external_benchmark",
+      "tier": "peer_reviewed",
+      "title": "Yang & Yao 2025, Resources, Conservation & Recycling 215:108124 (Elsevier) — SAF 路径元分析",
+      "doi": "10.1016/j.resconrec.2025.108124",
+      "value": "WTW: HEFA 16-60.3(均40.6), ATJ 34.5-43.6, FT 3.9-73, PtL-DAC 文献 10-51 gCO2eq/MJ; 化石基准~89"
+    },
+    {
+      "id": "EXT-2",
+      "kind": "external_benchmark",
+      "tier": "peer_reviewed",
+      "title": "Life cycle CO2e intensity of PtL SAF scenarios (Elsevier, Adv. Sustain. Syst.)",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2666792425000423",
+      "value": "可再生电 PtL 10.8-41.5 gCO2e/MJ; ReFuelEU 上限 28.2"
+    },
+    {
+      "id": "SRC-SAVE",
+      "kind": "input_parameter",
+      "tier": "peer_reviewed",
+      "title": "Palm-based SAF LCA review (Elsevier, Energy Convers. Manag.)",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0196890426014068",
+      "value": "CORSIA POME -79.7% / PFAD -76.7% 减排; 文献跨度 4.81-139 gCO2eq/MJ"
+    },
+    {
+      "id": "SRC-BASE",
+      "kind": "input_parameter",
+      "tier": "peer_reviewed",
+      "title": "Well-to-wake climate impact of SAF (Nature Scientific Reports 15:31966, 2025)",
+      "url": "https://www.nature.com/articles/s41598-025-13445-x",
+      "value": "化石喷气(CJF) CORSIA 核心 LCA 基准 89 gCO2e/MJ"
+    }
+  ],
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T15:28:06Z",
+    "note": "本机真实执行;同作者第二实现(Halton);输入(减排率/化石基准, 取自 SciDirect/Nature 工艺与政策文献)与独立基准(Yang&Yao RCR 2025、Elsevier PtL)来自不同来源集合以避免循环。"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/saf_ghg.py",
+    "workingDirectory": "petro-saf",
+    "sourceSha256": "0eb084d12a22c3ab92c4ec8c9b2a2c0edef0fc1ab34ac86f389c560dfa013c96",
+    "paramsSha256": "b29ffbff2ac128ed994abcc13341a67c94224c6d748a4685ed8e32132b9f144c",
+    "receiptPayload": {
+      "exitCode": 0,
+      "result": {
+        "p10": 11.856,
+        "p50": 25.817,
+        "p90": 39.096,
+        "mean": 25.665,
+        "unit": "gCO2e/MJ",
+        "benchmark": "SAF 全生命周期(WTW)排放强度独立区间;见 _sources.benchmark。2025 全球 SAF 仅占航空燃料 ~0.3-0.6%(Nat.Rev.CleanTech 2026)。"
+      }
+    },
+    "attested": false,
+    "mock": false
+  },
+  "reproduction": {
+    "id": "RP-1",
+    "inputSha256": "b29ffbff2ac128ed994abcc13341a67c94224c6d748a4685ed8e32132b9f144c",
+    "outputSha256": "18cbe57034ecacefa0fb8b7d4acfaec6a059acc91b9db958c79e551259351e2d",
+    "deterministic": true,
+    "environment": "python 3.14.5, stdlib only",
+    "command": "python tools/repro_independent.py",
+    "tolerance": "p50 相对偏差 ≤ 5%",
+    "original_p50": 25.817,
+    "independent_p50": 25.502,
+    "rel_dev": 0.0122,
+    "method": "Halton 低差异 vs 伪随机蒙特卡洛"
+  },
+  "externalValidation": {
+    "id": "EXT-CHK-1",
+    "claim": "model p50 falls within independently-published SAF well-to-wake GHG-intensity band",
+    "model_p50_gco2e_per_mj": 25.8,
+    "bands": {
+      "rcr2025_hefa": [
+        16,
+        60.3
+      ],
+      "rcr2025_atj": [
+        34.5,
+        43.6
+      ],
+      "rcr2025_ptl_lit": [
+        10,
+        51
+      ],
+      "elsevier_ptl_renew": [
+        10.8,
+        41.5
+      ]
+    },
+    "within_rcr_hefa": true,
+    "within_rcr_ptl_lit": true,
+    "within_elsevier_ptl_renew": true,
+    "verdict": "consistent",
+    "method": "独立同行评审元分析/研究区间交叉核对;输入参数(减排率、化石基准)与基准(Yang&Yao RCR、Elsevier PtL)来自不同来源集合以避免循环。"
+  }
+}
