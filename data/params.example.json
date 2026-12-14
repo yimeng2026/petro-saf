@@ -1,6 +1,6 @@
 {
-  "_note": "参数区间取自公开文献(见 sources);模型简化,非全流程;结论为量级示意。",
-  "_benchmark": "2025 全球 SAF 仅占航空燃料需求 0.6%(Nat.Rev.CleanTech 2026)",
+  "_note": "参数取自公开权威来源(见 _sources);模型把 SAF 全生命周期排放强度简化为'相对化石基准的减排率';基准值另取独立同行评审 LCA。",
+  "_model": "SAF_GHG[gCO2e/MJ] = (1 - ghg_savings) * fossil_g_per_mj",
   "_ranges": [
     "ghg_savings"
   ],
@@ -11,5 +11,26 @@
     "min": 0.5,
     "max": 0.9
   },
-  "fossil_g_per_mj": 85
+  "fossil_g_per_mj": 85,
+  "_benchmark": "SAF 全生命周期(WTW)排放强度独立区间;见 _sources.benchmark。2025 全球 SAF 仅占航空燃料 ~0.3-0.6%(Nat.Rev.CleanTech 2026)。",
+  "_sources": {
+    "ghg_savings": {
+      "value": "0.5-0.9 (相对化石基准的 WTW GHG 减排率)",
+      "basis": "棕榈/废弃物 HEFA:CORSIA 下 POME 减排 79.7%、PFAD 76.7%(SciDirect S0196890426014068, 2026);行业综述'SAF 可较 CJF 减排至 80-94%';Yang&Yao(2025)协调 HEFA/ATJ 多数路径减排 >50%。取 0.5-0.9 覆盖主流已认证路径。",
+      "tier": "peer_reviewed",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0196890426014068"
+    },
+    "fossil_g_per_mj": {
+      "value": "85 gCO2e/MJ (化石喷气 WTW 基准)",
+      "basis": "已发表 WTW 化石喷气 CI 85-94 gCO2e/MJ:Nature Sci.Rep.(2025)s41598-025-13445-x 引 CORSIA 核心 LCA 值 89;Yang&Yao(2025)化石基准 ≈89;EU ReFuelEU 参考 94.2。本模型取区间下端 85(偏保守:降低基准值会缩小 SAF 绝对强度)。",
+      "tier": "peer_reviewed",
+      "url": "https://www.nature.com/articles/s41598-025-13445-x"
+    },
+    "benchmark": {
+      "value": "gCO2e/MJ:HEFA 16-60(均值40.6), ATJ 34.5-43.6, PtL-DAC 文献 10-51;可再生电 PtL 10.8-41.5",
+      "basis": "Yang & Yao(2025, Resources, Conservation & Recycling, Elsevier, doi 10.1016/j.resconrec.2025.108124, 同行评审元分析)协调 SAF 路径 WTW 排放:HEFA 16-60.3(均值40.6)、ATJ 34.5-43.6、FT 3.9-73;PtL-DAC 文献 10-51 gCO2eq/MJ。交叉:Elsevier PtL 研究(S2666792425000423)可再生电 PtL 10.8-41.5 gCO2e/MJ,ReFuelEU 上限 28.2。",
+      "tier": "peer_reviewed",
+      "doi": "10.1016/j.resconrec.2025.108124"
+    }
+  }
 }

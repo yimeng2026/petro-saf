@@ -4,5 +4,5 @@
   "p90": 39.096,
   "mean": 25.665,
   "unit": "gCO2e/MJ",
-  "benchmark": "2025 全球 SAF 仅占航空燃料需求 0.6%(Nat.Rev.CleanTech 2026)"
+  "benchmark": "SAF 全生命周期(WTW)排放强度独立区间;见 _sources.benchmark。2025 全球 SAF 仅占航空燃料 ~0.3-0.6%(Nat.Rev.CleanTech 2026)。"
 }
